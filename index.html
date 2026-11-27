@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raga Walker Song Studio</title>
+<link rel="artifact-thumbnail" href="img/thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, personal, a gift studio — not a tech product
+   IDEA: a late-night recording studio that turns a story into a song; pages read like a gift card
+   PICTURE: the snowy-night village illustration, full-bleed hero with the song title overlaid
+   COLOUR and TYPE: deep plum night, warm gold accent, cream paper; Lora italic for song titles, Poppins for text
+   LAYOUT: hero, samples strip, three packages, how it works, order form (one column), payment, FAQ, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf5ee,#1a0d1c);--paper:light-dark(#ffffff,#26142a);--ink:light-dark(#2a1430,#f6ece4);
+--mute:light-dark(#6d5872,#c9b6c6);--plum:#3a1640;--gold:#f2b65a;--gold-ink:light-dark(#9a5d07,#f2b65a);--line:light-dark(#eadfd6,#3b2440)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-style:italic}
+h3{font-size:22px}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;margin:12px 0 0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--plum) 92%,transparent);backdrop-filter:blur(8px);color:#fbefe2}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.14em;font-size:15px;text-decoration:none;margin-right:auto}
+.mark i{display:flex;gap:3px;align-items:center;height:20px}
+.mark i b{width:3px;border-radius:2px;background:var(--gold)}
+nav a.l{text-decoration:none;font-size:15px;opacity:.85}
+nav a.l:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;background:var(--gold);color:#2a1430;font:600 16px Poppins,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.06)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+
+/* hero */
+.hero{position:relative;color:#fff7ee;background:#0e1430 url(img/hero.jpg) center 70%/cover no-repeat;min-height:min(86vh,720px);display:flex;align-items:flex-end}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,10,36,.88) 0%,rgba(14,10,36,.55) 48%,rgba(14,10,36,0) 75%),linear-gradient(0deg,rgba(14,10,36,.6),transparent 40%)}
+.hero .wrap{position:relative;width:100%;padding:clamp(56px,9vw,120px) max(5vw,16px)}
+.hero h1{font-size:clamp(42px,6.4vw,76px);font-style:italic;max-width:12ch;color:#fff3e3}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:44ch;color:#efe2ea;margin:18px 0 28px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.ghost{color:#fff7ee}
+.ticks{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:#e6d7e0;padding:0;list-style:none}
+.ticks li::before{content:"♪";color:var(--gold);margin-right:8px}
+
+/* samples */
+.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:32px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.card .in{padding:18px 20px 22px}
+.tag{font-size:13px;font-weight:600;color:var(--gold-ink)}
+.card h3{margin:4px 0 8px}
+.card q{font-family:Lora,serif;font-style:italic;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+
+/* packages */
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px;margin-top:32px;align-items:stretch}
+.p{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px 26px;display:flex;flex-direction:column;gap:14px;position:relative}
+.p.hot{background:var(--plum);color:#fbefe2;border-color:var(--plum)}
+.p.hot .mute{color:#d9c5d6}
+.badge{position:absolute;top:-13px;left:26px;background:var(--gold);color:#2a1430;font-size:13px;font-weight:600;border-radius:999px;padding:3px 12px}
+.price{font:500 52px/1 Lora,serif;white-space:nowrap}
+.price small{font:400 15px Poppins,sans-serif;opacity:.75;margin-left:6px}
+.p ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.p li{padding-left:24px;position:relative}
+.p li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:6px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.p .btn{margin-top:auto}
+.mute{color:var(--mute)}
+.extras{display:flex;gap:10px 28px;flex-wrap:wrap;margin-top:22px;font-size:15px;color:var(--mute)}
+.extras b{color:var(--ink);font-weight:600;white-space:nowrap}
+
+/* steps */
+.dark{background:var(--plum);color:#fbefe2}
+.dark .lead{color:#d9c5d6}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;margin-top:36px;counter-reset:s}
+.steps div{border-top:2px solid rgba(242,182,90,.55);padding-top:16px}
+.steps h3{font-size:20px;color:#fff3e3;margin-bottom:6px}
+.steps p{margin:0;color:#dccbd8;font-size:15px}
+
+/* form */
+.pol{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.pol ul{padding-left:20px;display:grid;gap:10px;margin:20px 0 0}
+.contact{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px;align-self:start}
+.contact p{margin:14px 0 0}
+@media(max-width:860px){.pol{grid-template-columns:minmax(0,1fr)}}
+.formwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(24px,4vw,56px);margin-top:32px;align-items:start}
+form{display:grid;gap:18px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
+label{display:grid;gap:6px;font-size:15px;font-weight:500}
+.lt{font-weight:500}.lt .req{color:#c0392b;font-size:15px}
+label span{font-weight:400;color:var(--mute);font-size:13px}
+input,select,textarea{width:100%;font:16px Poppins,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;min-height:46px}
+textarea{min-height:96px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend{font-size:15px;font-weight:500;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:8px;font-weight:400;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px}
+.chips input{width:18px;height:18px;min-height:0;accent-color:var(--plum)}
+.chips label:has(input:checked){border-color:var(--gold-ink);background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.req{color:#c0392b}
+.err{color:#c0392b;font-size:14px;min-height:1em;margin:0}
+aside{position:sticky;top:90px;display:grid;gap:16px}
+.sum{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px}
+.sum .total{font:500 44px/1 Lora,serif;margin:6px 0 4px;white-space:nowrap}
+.sum dl{display:grid;grid-template-columns:auto auto;gap:6px 12px;margin:14px 0 0;font-size:15px}
+.sum dd{margin:0;text-align:right;white-space:nowrap}
+.pay{background:color-mix(in srgb,var(--gold) 14%,var(--paper));border-radius:20px;padding:22px 24px;font-size:15px}
+.pay h3{font-size:19px;margin-bottom:8px}
+.pay ol{margin:0;padding-left:20px;display:grid;gap:6px}
+
+/* done panel */
+#done{display:none;background:var(--paper);border:2px solid var(--gold-ink);border-radius:20px;padding:clamp(20px,3vw,32px)}
+#done.on{display:block}
+#done pre{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:16px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+#done .row{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.addr{font-weight:600;overflow-wrap:anywhere}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:500;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:32px;align-items:center}
+summary::after{content:"+";font-size:24px;color:var(--gold-ink)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--mute);max-width:70ch}
+footer{background:#120914;color:#cdb9c9;font-size:14px}
+footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+
+@media(max-width:860px){.formwrap{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(max-width:600px){nav a.l{display:none}.hero{min-height:auto}.hero h1{max-width:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="mark" href="#top"><i><b style="height:8px"></b><b style="height:15px"></b><b style="height:20px"></b><b style="height:11px"></b><b style="height:17px"></b><b style="height:9px"></b></i>RAGA WALKER</a>
+  <a class="l" href="#samples">Samples</a>
+  <a class="l" href="#packages">Packages</a>
+  <a class="l" href="#how">How it works</a>
+  <a class="l" href="#faq">FAQ</a>
+  <a class="l" href="#policy">Refunds</a>
+  <a class="btn" href="#order">Order a song</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <h1>A song written for the one you love</h1>
+  <p>Tell us your story. We write original lyrics with their name and your memories, make the full song, and turn your photos into a lyric video they'll keep forever.</p>
+  <div class="row"><a class="btn" href="#order">Start your song</a><a class="btn ghost" href="#packages">See packages</a></div>
+  <ul class="ticks"><li>Their name in the song</li><li>You approve the lyrics first</li><li>Delivered in 3 to 4 days</li></ul>
+</div></header>
+
+<section class="band" id="samples"><div class="wrap">
+  <h2>Hear what we make</h2>
+  <p class="lead">Every song is new, written around one person. Here are three of our sample songs.</p>
+  <div class="samples">
+    <article class="card"><img src="img/s1.jpg" alt="A candle glowing in a window on a snowy night">
+      <div class="in"><div class="tag">Christmas · long-distance love</div><h3>Merry Christmas, Emma</h3><q>Light a candle, keep it burning in the snow</q></div></article>
+    <article class="card"><img src="img/s2.jpg" alt="Two coffee cups on a cafe table on a rainy evening">
+      <div class="in"><div class="tag">Love · 10th anniversary</div><h3>Ten Years of You</h3><q>My favourite story is ten years of you</q></div></article>
+    <article class="card"><img src="img/s3.jpg" alt="A pink birthday cake with four lit candles">
+      <div class="in"><div class="tag">Birthday · party song</div><h3>Happy Birthday, Mia</h3><q>Make a wish and blow it out, the night is new</q></div></article>
+  </div>
+  <p class="note">Sample names are examples.</p>
+</div></section>
+
+<section class="band" id="packages" style="padding-top:0"><div class="wrap">
+  <h2>Choose your package</h2>
+  <p class="lead">Prices in US dollars. Every package includes original lyrics written from your story, a full song with vocals, and your approval of the lyrics before we record.</p>
+  <div class="pk" id="pk"></div>
+  <div class="extras"><span><b>Express 24 hours</b> +$50</span><span><b>Extra revision</b> +$25</span><span><b>Extra language lines</b> free in any package</span></div>
+</div></section>
+
+<section class="band dark" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="lead">About 3 to 4 days from your story to their song.</p>
+  <div class="steps">
+    <div><h3>1. Tell us your story</h3><p>Fill the order form: their name, the occasion, your memories and the style you like.</p></div>
+    <div><h3>2. Pay securely</h3><p>We email you a secure payment link. Pay by card, bank transfer or PayPal.</p></div>
+    <div><h3>3. Approve the lyrics</h3><p>We send your lyrics draft as a preview image. Ask for changes; nothing is recorded until you're happy.</p></div>
+    <div><h3>4. Receive your song</h3><p>The MP3 and, with video packages, the lyric video with your photos, ready to share.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="order"><div class="wrap">
+  <h2>Order your song</h2>
+  <p class="lead">Takes about 5 minutes. The more you tell us, the more personal the song.</p>
+  <div class="formwrap">
+    <div>
+      <form id="f" novalidate>
+        <label><b class="lt">Package <span class="req">*</span></b>
+          <select id="pkg"></select></label>
+        <fieldset><legend>Extras</legend>
+          <div class="chips">
+            <label><input type="checkbox" id="xp"> Express 24 hours (+$50)</label>
+            <label><input type="checkbox" id="xr"> Extra revision (+$25)</label>
+          </div></fieldset>
+        <div class="two">
+          <label><b class="lt">Your name <span class="req">*</span></b><input id="name" autocomplete="name"></label>
+          <label><b class="lt">Your email <span class="req">*</span></b><input id="email" type="email" autocomplete="email"></label>
+        </div>
+        <div class="two">
+          <label><b class="lt">Occasion <span class="req">*</span></b>
+            <select id="occ"><option value="">Choose…</option><option>Christmas</option><option>Anniversary</option><option>Wedding</option><option>Birthday</option><option>Valentine's Day</option><option>Long-distance love</option><option>Mother's / Father's Day</option><option>Proposal</option><option>Tribute / memorial</option><option>Other</option></select></label>
+          <label>Date of the occasion<input id="date" type="date"></label>
+        </div>
+        <div class="two">
+          <label><b class="lt">Who is the song for? <span class="req">*</span></b><span>Name(s), and how to say them</span><input id="for" placeholder="e.g. Emma (EM-uh)"></label>
+          <label>Your relationship to them<input id="rel" placeholder="e.g. my wife, my best friend"></label>
+        </div>
+        <label><b class="lt">3 to 5 memories, places or moments <span class="req">*</span></b><span>How you met, a trip, a funny moment, what you love about them</span><textarea id="mem"></textarea></label>
+        <label>Nicknames, inside jokes or special words<textarea id="nick" style="min-height:70px"></textarea></label>
+        <fieldset><legend>Feeling</legend>
+          <div class="chips" id="feel"></div></fieldset>
+        <div class="two">
+          <label>Music style
+            <select id="style"><option>Pop ballad</option><option>Acoustic</option><option>R&amp;B / soul</option><option>Country</option><option>Upbeat pop / dance</option><option>Christmas / gospel</option><option>Indian fusion</option><option>Lofi with Indian raga</option><option>Not sure, you choose</option></select></label>
+          <label>Voice
+            <select id="voice"><option>Female</option><option>Male</option><option>Duet</option><option>You choose</option></select></label>
+        </div>
+        <label>Language<span>English, or English with lines in another language</span><input id="lang" value="English"></label>
+        <label>Anything to avoid?<input id="avoid" placeholder="names, topics or words to leave out"></label>
+        <fieldset><legend>Photos for the video</legend>
+          <p class="mute" style="margin:0;font-size:14px">For Story Video and Premium Gift: 15 to 25 photos or short clips. Paste a share link below (Google Drive, Google Photos, Dropbox or WeTransfer), or attach the photos to the order email in the next step.</p>
+          <label style="font-weight:400">Link to your photos<input id="plink" placeholder="https://drive.google.com/..."></label>
+          <div class="chips"><label><input type="checkbox" id="perm"> I have the right to use these photos and agree you can use them in my video</label></div></fieldset>
+        <fieldset><legend>Portfolio</legend>
+          <div class="chips"><label><input type="checkbox" id="port"> You may use my finished song as a sample (names can be changed)</label></div></fieldset>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" type="submit">Review my order</button>
+      </form>
+
+      <div id="done" aria-live="polite">
+        <h3>Almost done: send us your order</h3>
+        <p class="mute">Your order is ready below. Tap <b>Email my order</b> to open your email app with everything filled in, then press send. If your email app doesn't open, copy the order and email it to:</p>
+        <p class="addr" id="addr"></p>
+        <div class="row"><a class="btn" id="mail" href="#">Email my order</a><button class="btn ghost" type="button" id="copy">Copy order</button><button class="btn ghost" type="button" id="edit">Edit order</button></div>
+        <p id="attach" class="mute" style="font-size:15px;display:none"><b>Photos:</b> if you didn't paste a link, attach your 15 to 25 photos to this email before you press send. Large files? Send them with WeTransfer to the same address.</p>
+        <pre id="out"></pre>
+        <p class="mute" style="font-size:14px">We reply within 24 hours with your secure payment link. Your song starts as soon as payment is confirmed.</p>
+      </div>
+    </div>
+
+    <aside>
+      <div class="sum">
+        <div class="tag">Your order</div>
+        <div class="total" id="tot">$150</div>
+        <div class="mute" id="pname" style="font-size:15px"></div>
+        <dl id="lines"></dl>
+      </div>
+      <div class="pay">
+        <h3>How payment works</h3>
+        <ol>
+          <li>Send us your order.</li>
+          <li>We email you a secure payment link from Payoneer.</li>
+          <li>Pay by credit or debit card, bank transfer or PayPal.</li>
+          <li>We start writing your lyrics.</li>
+        </ol>
+        <p class="mute" style="margin:10px 0 0;font-size:14px">Full refund if you cancel before we send your lyrics draft. <a href="#policy">Refund policy</a></p>
+      </div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band" id="faq" style="padding-top:0"><div class="wrap" style="max-width:860px">
+  <h2>Questions</h2>
+  <details><summary>How is the song made?</summary><p>We write the lyrics personally from your story and direct every song. The music and vocals are produced with AI-assisted music tools, which is how we can make a full original song in days. Every song is new: no copied songs and no imitation of famous singers.</p></details>
+  <details><summary>Can I change the lyrics?</summary><p>Yes. We send the lyrics draft as a preview image, and you approve it before we record anything. Song Only and Story Video include 1 revision, Premium Gift includes 2, and you can add more.</p></details>
+  <details><summary>How long does it take?</summary><p>3 days for Song Only and Story Video, 4 days for Premium Gift, counted from your lyrics approval. Need it faster? Add Express for delivery in 24 hours.</p></details>
+  <details><summary>Can I share it on social media?</summary><p>Yes. The song and video are yours to play, gift and share for personal use.</p></details>
+  <details><summary>Can the song mix languages?</summary><p>Yes. English with lines in Telugu, Hindi, Spanish, French or another language is included at no extra cost.</p></details>
+  <details><summary>What do I need to send for the video?</summary><p>15 to 25 photos or short clips of the person or of you together. Only send photos you have the right to use.</p></details>
+</div></section>
+
+<section class="band" id="policy" style="padding-top:0"><div class="wrap pol">
+  <div>
+    <h2>Refund policy</h2>
+    <ul>
+      <li><b>Before we send your lyrics draft:</b> cancel for a full refund.</li>
+      <li><b>After we send your lyrics draft:</b> the words are written only for you, so we don't refund. We keep adjusting the lyrics until you're happy, within the revisions in your package.</li>
+      <li><b>If we still can't agree on the lyrics</b> after your revisions, we refund 50%.</li>
+      <li><b>Late delivery:</b> if we miss the delivery date we promised, you can ask for a full refund, even after approval. If Express is late, we refund the Express fee.</li>
+      <li><b>Our mistake:</b> a wrong name or a detail from your order left out is fixed free, at no cost to your revisions.</li>
+      <li>Refunds go back to the way you paid, within 7 working days. Your bank may take a few more days.</li>
+    </ul>
+    <h3 style="margin-top:28px">Your photos and story</h3>
+    <p class="mute">We use your photos and story only to make your song and video. We never share them, and we delete them 30 days after delivery. We use a finished song as a sample only if you tick yes on the order form, and we can change the names.</p>
+  </div>
+  <div class="contact">
+    <h2>Contact</h2>
+    <p class="mute">Questions before ordering? Write to us. We reply within 24 hours, usually much sooner.</p>
+    <p><b>Email</b><br><a id="cmail" class="addr" href="#"></a></p>
+    <p><b>Hours</b><br>Every day, 8am to 10pm Central Africa Time (GMT+1)</p>
+    <p><b>Payments</b><br>Card, bank transfer or PayPal, through Payoneer. The payment request comes from Avantrova, our registered business.</p>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <span class="mark" style="margin:0"><i><b style="height:8px"></b><b style="height:15px"></b><b style="height:20px"></b><b style="height:11px"></b><b style="height:17px"></b><b style="height:9px"></b></i>RAGA WALKER</span>
+  <span>Raga Walker is a brand of Avantrova, India · Prices in USD</span>
+  <span id="foot"></span>
+</div></footer>
+
+<script>
+{
+const EMAIL = 'vengalraobolledu@gmail.com';
+const PK = [
+  {id:'song', name:'Song Only', price:100, days:3, rev:1, hot:false,
+   items:['Original lyrics from your story','Full 2 to 3 minute song with vocals','High-quality MP3','1 lyrics revision','Delivered in 3 days']},
+  {id:'video', name:'Story Video', price:150, days:3, rev:1, hot:true,
+   items:['Everything in Song Only','Lyric video made with your photos (16:9, HD)','Their name and your words on screen','1 lyrics revision','Delivered in 3 days']},
+  {id:'gift', name:'Premium Gift', price:250, days:4, rev:2, hot:false,
+   items:['Everything in Story Video','Vertical video for Instagram, TikTok and WhatsApp status','Lyrics as a printable keepsake PDF','2 revisions','Delivered in 4 days']}
+];
+const FEEL = ['Romantic','Emotional','Fun','Celebratory','Devotional','Inspiring'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('pk').innerHTML = PK.map(p => `
+  <div class="p${p.hot ? ' hot' : ''}">${p.hot ? '<span class="badge">Most chosen</span>' : ''}
+    <h3>${p.name}</h3>
+    <div class="price">$${p.price}<small>USD</small></div>
+    <ul>${p.items.map(i => `<li>${i}</li>`).join('')}</ul>
+    <a class="btn${p.hot ? '' : ' ghost'}" href="#order" data-pick="${p.id}">Choose ${p.name}</a>
+  </div>`).join('');
+$('pkg').innerHTML = PK.map(p => `<option value="${p.id}">${p.name}, $${p.price}</option>`).join('');
+$('pkg').value = 'video';
+$('feel').innerHTML = FEEL.map(f => `<label><input type="checkbox" value="${f}"> ${f}</label>`).join('');
+$('addr').textContent = EMAIL;
+$('foot').textContent = 'Orders: ' + EMAIL;
+$('cmail').textContent = EMAIL; $('cmail').href = 'mailto:' + EMAIL;
+
+const cur = () => PK.find(p => p.id === $('pkg').value);
+function total() {
+  const p = cur();
+  const lines = [[p.name, p.price]];
+  if ($('xp').checked) lines.push(['Express 24 hours', 50]);
+  if ($('xr').checked) lines.push(['Extra revision', 25]);
+  return {p, lines, sum: lines.reduce((a, l) => a + l[1], 0)};
+}
+function render() {
+  const t = total();
+  $('tot').textContent = '$' + t.sum;
+  $('pname').textContent = t.p.name + ' · delivered in ' + ($('xp').checked ? '24 hours' : t.p.days + ' days');
+  $('lines').innerHTML = t.lines.map(l => `<dt>${esc(l[0])}</dt><dd>$${l[1]}</dd>`).join('');
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-pick]');
+  if (a) { $('pkg').value = a.dataset.pick; render(); }
+});
+['pkg', 'xp', 'xr'].forEach(id => $(id).addEventListener('change', render));
+render();
+
+const KEY = 'rw-order-draft';
+const fields = ['name','email','occ','date','for','rel','mem','nick','style','voice','lang','avoid','plink'];
+try {
+  const d = JSON.parse(localStorage.getItem(KEY) || '{}');
+  fields.forEach(f => { if (d[f]) $(f).value = d[f]; });
+} catch (e) {}
+$('f').addEventListener('input', () => {
+  try { const d = {}; fields.forEach(f => d[f] = $(f).value); localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+});
+
+let text = '';
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const need = [['name','your name'],['email','your email'],['occ','the occasion'],['for','who the song is for'],['mem','a few memories']];
+  const miss = need.filter(n => !$(n[0]).value.trim());
+  const badMail = $('email').value && !/^\S+@\S+\.\S+$/.test($('email').value.trim());
+  if (miss.length || badMail) {
+    $('err').textContent = miss.length ? 'Please add ' + miss.map(m => m[1]).join(', ') + '.' : 'Please check your email address.';
+    $((miss[0] || ['email'])[0]).focus(); return;
+  }
+  $('err').textContent = '';
+  const t = total();
+  const feel = [...document.querySelectorAll('#feel input:checked')].map(i => i.value).join(', ') || 'Not chosen';
+  const v = id => $(id).value.trim() || '-';
+  text = [
+    'RAGA WALKER SONG ORDER',
+    '',
+    'Package: ' + t.p.name + ' ($' + t.p.price + ')',
+    'Extras: ' + (t.lines.slice(1).map(l => l[0] + ' ($' + l[1] + ')').join(', ') || 'None'),
+    'TOTAL: $' + t.sum + ' USD',
+    '',
+    'Name: ' + v('name'), 'Email: ' + v('email'),
+    'Occasion: ' + v('occ'), 'Date: ' + v('date'),
+    'Song is for: ' + v('for'), 'Relationship: ' + v('rel'),
+    '', 'Memories:', v('mem'), '', 'Nicknames / inside jokes:', v('nick'), '',
+    'Feeling: ' + feel, 'Style: ' + v('style'), 'Voice: ' + v('voice'),
+    'Language: ' + v('lang'), 'Avoid: ' + v('avoid'),
+    'Photos link: ' + v('plink'),
+    'Photo permission: ' + ($('perm').checked ? 'Yes' : 'No'),
+    'Use as sample: ' + ($('port').checked ? 'Yes' : 'No')
+  ].join('\n');
+  $('out').textContent = text;
+  $('mail').href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Song order: ' + t.p.name + ' for ' + v('for')) + '&body=' + encodeURIComponent(text);
+  $('attach').style.display = t.p.id === 'song' ? 'none' : 'block';
+  $('f').style.display = 'none';
+  $('done').classList.add('on');
+  $('done').scrollIntoView({block: 'start'});
+});
+$('edit').addEventListener('click', () => { $('done').classList.remove('on'); $('f').style.display = ''; $('f').scrollIntoView({block: 'start'}); });
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(text); $('copy').textContent = 'Copied'; }
+  catch (e) { $('copy').textContent = 'Select the text below to copy'; }
+  setTimeout(() => $('copy').textContent = 'Copy order', 2500);
+});
+}
+</script>
+</body>
+</html>

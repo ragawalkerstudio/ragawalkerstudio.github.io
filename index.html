@@ -43,6 +43,8 @@ nav a.l:hover{opacity:1}
 .btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
 nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 
+.promo{background:var(--gold);color:#2a1430;text-align:center;font-weight:500;padding:10px 16px;font-size:15px}
+.price s{font:400 22px Poppins,sans-serif;opacity:.55;margin-right:8px}
 /* hero */
 .hero{position:relative;color:#fff7ee;background:#0e1430 url(img/hero.jpg) center 70%/cover no-repeat;min-height:min(86vh,720px);display:flex;align-items:flex-end}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,10,36,.88) 0%,rgba(14,10,36,.55) 48%,rgba(14,10,36,0) 75%),linear-gradient(0deg,rgba(14,10,36,.6),transparent 40%)}
@@ -151,6 +153,7 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;align-items:center;justif
   <a class="btn" href="#order">Order a song</a>
 </div></nav>
 
+<div id="promo" class="promo" hidden></div>
 <header class="hero" id="top"><div class="wrap">
   <h1>A song written for the one you love</h1>
   <p>Tell us your story. We write original lyrics with their name and your memories, make the full song, and turn your photos into a lyric video they'll keep forever.</p>
@@ -320,18 +323,22 @@ const PK = [
   {id:'gift', name:'Premium Gift', price:250, days:4, rev:2, hot:false,
    items:['Everything in Story Video','Vertical video for Instagram, TikTok and WhatsApp status','Lyrics as a printable keepsake PDF','2 revisions','Delivered in 4 days']}
 ];
-const FEEL = ['Romantic','Emotional','Fun','Celebratory','Devotional','Inspiring'];
 const $ = id => document.getElementById(id);
+const OFFER = {name:'Christmas offer', pct:20, ends:'2026-12-24T23:59:59'};
+const ON = Date.now() < new Date(OFFER.ends).getTime();
+const pr = n => ON ? Math.round(n * (100 - OFFER.pct) / 100) : n;
+if (ON) { const b = $('promo'); b.hidden = false; b.textContent = '🎄 ' + OFFER.name + ': ' + OFFER.pct + '% off every package until 24 December. Order by 20 December for Christmas delivery.'; }
+const FEEL = ['Romantic','Emotional','Fun','Celebratory','Devotional','Inspiring'];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 $('pk').innerHTML = PK.map(p => `
   <div class="p${p.hot ? ' hot' : ''}">${p.hot ? '<span class="badge">Most chosen</span>' : ''}
     <h3>${p.name}</h3>
-    <div class="price">$${p.price}<small>USD</small></div>
+    <div class="price">${ON ? `<s>$${p.price}</s>` : ''}$${pr(p.price)}<small>USD</small></div>
     <ul>${p.items.map(i => `<li>${i}</li>`).join('')}</ul>
     <a class="btn${p.hot ? '' : ' ghost'}" href="#order" data-pick="${p.id}">Choose ${p.name}</a>
   </div>`).join('');
-$('pkg').innerHTML = PK.map(p => `<option value="${p.id}">${p.name}, $${p.price}</option>`).join('');
+$('pkg').innerHTML = PK.map(p => `<option value="${p.id}">${p.name}, $${pr(p.price)}</option>`).join('');
 $('pkg').value = 'video';
 $('feel').innerHTML = FEEL.map(f => `<label><input type="checkbox" value="${f}"> ${f}</label>`).join('');
 $('addr').textContent = EMAIL;
@@ -341,7 +348,7 @@ $('cmail').textContent = EMAIL; $('cmail').href = 'mailto:' + EMAIL;
 const cur = () => PK.find(p => p.id === $('pkg').value);
 function total() {
   const p = cur();
-  const lines = [[p.name, p.price]];
+  const lines = [[p.name + (ON ? ' (' + OFFER.pct + '% off)' : ''), pr(p.price)]];
   if ($('xp').checked) lines.push(['Express 24 hours', 50]);
   if ($('xr').checked) lines.push(['Extra revision', 25]);
   return {p, lines, sum: lines.reduce((a, l) => a + l[1], 0)};
@@ -386,7 +393,7 @@ $('f').addEventListener('submit', e => {
   text = [
     'RAGA WALKER SONG ORDER',
     '',
-    'Package: ' + t.p.name + ' ($' + t.p.price + ')',
+    'Package: ' + t.p.name + ' ($' + pr(t.p.price) + (ON ? ', ' + OFFER.name + ' ' + OFFER.pct + '% off' : '') + ')',
     'Extras: ' + (t.lines.slice(1).map(l => l[0] + ' ($' + l[1] + ')').join(', ') || 'None'),
     'TOTAL: $' + t.sum + ' USD',
     '',
